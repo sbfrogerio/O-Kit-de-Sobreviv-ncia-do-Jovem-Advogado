@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O Kit de Sobrevivência do Jovem Advogado (1–5 anos) — Rogério Bezerra</title>
+  <style>
+    :root {
+      --bg-color: #0a192f;
+      --secondary-bg: #112240;
+      --primary-color: #8892b0;
+      --text-color: #ccd6f6;
+      --accent-color: #64ffda;
+      --button-text: #0a192f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background-color: var(--secondary-bg);
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2rem; box-shadow: 0 2px 4px rgba(0,0,0,.2);
+    }
+
+    header .logo { font-size: 1.5rem; font-weight: bold; color: var(--accent-color); }
+
+    nav ul { list-style: none; display: flex; gap: 1.5rem; }
+    nav a { color: var(--text-color); text-decoration: none; font-size: 1rem; transition: color .3s; }
+    nav a:hover { color: var(--accent-color); }
+
+    section { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+      background: linear-gradient(135deg, #0a192f 0%, #112240 50%, #0a192f 100%);
+    }
+    .hero h1 { font-size: 2.4rem; color: var(--text-color); margin-bottom: 1rem; }
+    .hero p { font-size: 1.08rem; color: var(--primary-color); max-width: 760px; margin-bottom: .8rem; }
+
+    .btn { display: inline-block; padding: .9rem 1.6rem; border-radius: 6px; background-color: var(--accent-color); color: var(--button-text); font-weight: bold; text-decoration: none; transition: background-color .3s, transform .3s; }
+    .btn:hover { background-color: #52d2b8; transform: translateY(-3px); }
+
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: .6rem; }
+    .hero-ctas .btn { min-width: 220px; text-align: center; }
+    @media (max-width: 640px){
+      .hero-ctas { flex-direction: column; align-items: center; gap: .75rem; }
+      .hero-ctas .btn { width: 100%; max-width: 340px; }
+    }
+
+    .about,.services,.kit,.contact { background-color: var(--bg-color); border-top: 1px solid var(--secondary-bg); }
+    .about h2,.services h2,.kit h2,.contact h2 { font-size: 2rem; margin-bottom: 1rem; color: var(--accent-color); }
+    .about p,.services p,.contact p { margin-bottom: 1.2rem; color: var(--primary-color); max-width: 800px; }
+
+    .kit-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+    .kit-item { background-color: var(--secondary-bg); padding: 1.5rem; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,.3); transition: transform .3s, box-shadow .3s; }
+    .kit-item:hover { transform: translateY(-5px); box-shadow: 0 4px 8px rgba(0,0,0,.5); }
+    .kit-item h3 { margin-bottom: .5rem; color: var(--accent-color); font-size: 1.1rem; }
+    .kit-item p { font-size: .9rem; color: var(--primary-color); }
+
+    .services-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+    .service-card { background-color: var(--secondary-bg); padding: 1.5rem; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,.3); transition: transform .3s, box-shadow .3s; }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 4px 8px rgba(0,0,0,.5); }
+    .service-card h3 { margin-bottom: .5rem; color: var(--accent-color); }
+    .service-card p { font-size: .9rem; color: var(--primary-color); }
+
+    .contact-info { display: flex; flex-direction: column; gap: .8rem; }
+    .contact-info a { color: var(--accent-color); text-decoration: none; font-weight: bold; }
+
+    footer { background-color: var(--secondary-bg); color: var(--primary-color); text-align: center; padding: 1rem; font-size: .8rem; }
+
+    @media (max-width: 768px) {
+      header { padding: .5rem 1rem; }
+      nav ul { flex-direction: column; gap: 1rem; background: var(--secondary-bg); position: absolute; top: 60px; right: 0; padding: 1rem; border-radius: 4px; display: none; }
+      nav ul.active { display: flex; }
+      .nav-toggle { display: block; cursor: pointer; font-size: 1.5rem; color: var(--text-color); }
+    }
+    @media (min-width: 769px) { .nav-toggle { display: none; } }
+
+    .prompts-controls { display:flex; gap: .75rem; flex-wrap: wrap; margin: .5rem 0 1rem; }
+    details { background: var(--secondary-bg); border-radius: 6px; margin: 1rem 0; padding: 1rem 1.2rem; box-shadow: 0 2px 4px rgba(0,0,0,.3); }
+    details[open] { box-shadow: 0 4px 10px rgba(0,0,0,.45); }
+    summary { cursor: pointer; font-weight: 700; color: var(--accent-color); }
+    pre { background: #0d203f; padding: 1rem; border-radius: 6px; overflow: auto; color: #e6f1ff; font-size: .9rem; }
+    .copy-btn { margin-top: .5rem; display: inline-block; font-size: .85rem; }
+
+    .cta { background: linear-gradient(135deg, #0b2447 0%, #19376d 50%, #0b2447 100%); border-top: 1px solid var(--secondary-bg); text-align: center; }
+    .cta h2 { font-size: 2rem; margin-bottom: .6rem; color: var(--accent-color); }
+    .cta p { color: var(--primary-color); margin: 0 auto 1rem; max-width: 820px; }
+    .cta .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: .5rem; }
+
+    .floating-whatsapp { position: fixed; right: 18px; bottom: 18px; background: #25D366; color: #0a192f; padding: 12px 16px; border-radius: 999px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.35); z-index: 1500; }
+    .floating-whatsapp:hover { transform: translateY(-2px); }
+
+    .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: .8rem; }
+    .tier-card { background: var(--secondary-bg); border-radius: 8px; padding: 1.25rem 1.25rem 1rem; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+    .tier-card h3 { color: var(--accent-color); margin-bottom: .35rem; }
+    .badge { display: inline-block; font-size: .78rem; padding: .2rem .5rem; border: 1px solid var(--accent-color); border-radius: 999px; margin-bottom: .6rem; opacity: .9; }
+    .tier-card p { color: var(--primary-color); margin-bottom: .5rem; }
+    .tier-card ul { margin-left: 1.1rem; margin-top: .25rem; margin-bottom: .5rem; }
+    .tier-card li { margin: .25rem 0; }
+    .tier-cta { margin-top: .6rem; }
+
+    .form-box { background: var(--secondary-bg); border-radius: 8px; padding: 1.2rem; margin: 1.25rem auto 0; max-width: 940px; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .form-grid .full { grid-column: 1 / -1; }
+    label { display: block; font-size: .92rem; color: var(--text-color); margin-bottom: .35rem; }
+    input[type="text"], input[type="email"], input[type="tel"], textarea { width: 100%; background: #0d203f; border: 1px solid #1f3a68; color: #e6f1ff; border-radius: 6px; padding: .7rem .8rem; outline: none; }
+    textarea { min-height: 130px; resize: vertical; }
+    .helper { color: var(--primary-color); font-size: .85rem; margin-top: .35rem; }
+    @media (max-width: 720px){ .form-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Rogério Bezerra</div>
+    <div class="nav-toggle" onclick="toggleNav()">☰</div>
+    <nav>
+      <ul id="nav-list">
+        <li><a href="#hero">Início</a></li>
+        <li><a href="#about">Sobre</a></li>
+        <li><a href="#kit">Kit</a></li>
+        <li><a href="#prompts">Acesse os Prompts</a></li>
+        <li><a href="#modalidades">Modalidades</a></li>
+        <li><a href="#services">Serviços</a></li>
+        <li><a href="#agendar">Agendar</a></li>
+        <li><a href="#contact">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <h1>Kit de Sobrevivência do Jovem Advogado (1–5 anos)</h1>
+      <p>Uma <strong>amostra prática</strong> do que você aprende na minha mentoria/consultoria: prompts profissionais, fluxos e ferramentas que aceleram a curva de aprendizado, aumentam a confiança do cliente e estruturam entregas <em>board‑ready</em> — desde o primeiro dia.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#prompts">Acessar os 10 Prompts</a>
+        <a class="btn" href="https://wa.me/5582987673811?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20mentoria%20para%20o%20Kit%20do%20Jovem%20Advogado.%20Vim%20pelo%20site." target="_blank" rel="noopener">Agendar no WhatsApp</a>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <h2>Sobre</h2>
+      <p>Sou Rogério Bezerra, advogado (OAB/AL nº 19.249), pós‑graduado em Processo Civil (UFAL/CERS) e membro da Comissão de Inovação, Tecnologia e Proteção de Dados da OAB/AL. Eu sistematizo conhecimento jurídico, otimizo fluxos e crio ferramentas de IA que tornam o Direito mais acessível e efetivo.</p>
+      <p>Este kit foi desenhado para o público <strong>júnior/pleno (1–5 anos)</strong>. Na mentoria, você aprende a <strong>produzir entregáveis profissionais</strong> (sumários, minutas, checklists, e‑mails) e a usar IA com governança, produtividade e precisão.</p>
+    </section>
+
+    <section id="kit" class="kit">
+      <h2>O que este Kit entrega</h2>
+      <p>10 prompts técnicos, comerciais e instrutivos (Versão A completa + Versão B concisa). Use como prova de conceito do método. Na mentoria, adaptamos para sua área e rotina, com revisões orientadas a impacto e segurança.</p>
+      <div class="kit-content">
+        <div class="kit-item"><h3>1. Triagem & Qualificação de Clientes 2.0</h3><p>Foco em casos com fit, menos retrabalho e conversão maior.</p></div>
+        <div class="kit-item"><h3>2. Pesquisa Jurídica & Jurisprudência Express 2.0</h3><p>Fundamentos, precedentes e riscos de desatualização.</p></div>
+        <div class="kit-item"><h3>3. Arcabouço de Petição Inicial/Contestação 2.0</h3><p>Sumário, teoria do caso, pedidos e plano probatório.</p></div>
+        <div class="kit-item"><h3>4. Estratégia Processual & Gestão de Prazos 2.0</h3><p>Linha do tempo, prazos, tarefas e mitigação de riscos.</p></div>
+        <div class="kit-item"><h3>5. Comunicação com Cliente & Follow‑up 2.0</h3><p>3 atos, ações práticas e mensagens prontas.</p></div>
+        <div class="kit-item"><h3>6. Propostas Comerciais, Honorários & Escopo 2.0</h3><p>Escopo claro e condições profissionais (compliance OAB).</p></div>
+        <div class="kit-item"><h3>7. Auditoria de Contrato Básico & Riscos 2.0</h3><p>Cláusulas‑chave, lacunas e ajustes sugeridos.</p></div>
+        <div class="kit-item"><h3>8. Audiência & Sustentação — Roteiro 2.0</h3><p>One‑pager, roteiro por tempo e matriz de objeções.</p></div>
+        <div class="kit-item"><h3>9. Negociação, Acordo & Term Sheet 2.0</h3><p>Interesses, concessões e draft de term sheet.</p></div>
+        <div class="kit-item"><h3>10. Marketing Jurídico Ético & Conteúdo 2.0</h3><p>Conteúdo educativo e ético, com calendário.</p></div>
+      </div>
+    </section>
+
+    <section id="prompts" class="kit">
+      <h2>Acesse os Prompts (copiar & usar)</h2>
+      <p>Clique para expandir cada item e copie o bloco (Versão A completa ou Versão B concisa). Preencha os <code>{{placeholders}}</code> e rode.</p>
+      <div class="prompts-controls">
+        <button class="btn" type="button" onclick="expandAll(true)">Expandir todos</button>
+        <button class="btn" type="button" onclick="expandAll(false)">Recolher todos</button>
+      </div>
+
+      <!-- 1 -->
+      <details>
+        <summary>1) Triagem & Qualificação de Clientes 2.0</summary>
+        <p><em>Quando usar:</em> primeira ligação/reunião; lead de indicação/LinkedIn; antes de propor honorários.</p>
+        <strong>Versão A (Completa)</strong>
+        <pre>[CONTEXTO]
+Você é um jovem advogado organizando a triagem de um novo potencial cliente.
+
+[PAPEL]
+- Qualificar rapidamente o caso, identificar urgência, riscos, documentos e próximos passos.
+
+[INSUMOS/ENTRADA]
+Tipo de demanda: {{cível/tributário/trabalhista/empresarial/consumidor/penal}} | Urgência: {{baixa/média/alta}}
+Parte: {{pessoa física/jurídica}} | Valor/Exposição: {{faixa}} | Prazo crítico: {{data}}
+Como chegou: {{indicação/LinkedIn/site}}
+
+[SAÍDA/FORMATAÇÃO]
+1) **Resumo do caso** (3–5 bullets).
+2) **Mapa de urgência** (prazos, tutelas, riscos de preclusão).
+3) **Checklist de documentos** (para coleta imediata).
+4) **Conflitos de interesse** (sinalizar se houver).
+5) **Próximos passos** (quem faz o quê, até quando).
+6) **E‑mail ao cliente (draft)** com confirmação de escopo e lista de documentos.
+
+[REGRAS]
+- Não prometa resultado; foque em processo e transparência.
+- Registre tudo por escrito.</pre>
+        <button class="btn copy-btn" onclick="copyPrev(this)">Copiar Versão A</button>
+        <strong style="display:block;margin-top:1rem">Versão B (Concisa)</strong>
+        <pre>[Triagem — Resumo→Urgência→Docs→Próximos Passos]
+Entrada: {{tipo}} | {{urgência}} | {{valor}} | {{prazo}}
+Saída: 3–5 bullets; urgência; checklist; conflitos; próximos passos; e‑mail pronto.</pre>
+        <button class="btn copy-btn" onclick="copyPrev(this)">Copiar Versão B</button>
+      </details>
+
+      <!-- 2 -->
+      <details>
+        <summary>2) Pesquisa Jurídica & Jurisprudência Express 2.0</summary>
+        <p><em>Quando usar:</em> montar visão inicial para tese/peça; antes de conversar com o sócio; preparar argumentos para reunião com cliente.</p>
+        <strong>Versão A (Completa)</strong>
+        <pre>[CONTEXTO]
+Você precisa mapear fundamentos legais e decisões relevantes rapidamente.
+
+[PAPEL]
+- Sintetizar normas, súmulas e leading cases e apontar riscos de desatualização.
+
+[INSUMOS/ENTRADA]
+Tema/questão: {{descrever}} | Jurisdição: {{STF/STJ/TRT/TRF/TJ}} | Palavras‑chave: {{...}}
+
+[SAÍDA/FORMATAÇÃO]
+1) **Fundamentos legais** (artigos aplicáveis).
+2) **Jurisprudência** (3–7 precedentes — tese, órgão, data).
+3) **Tendência atual** (pacificado x controvérsia).
+4) **Lacunas e riscos** (o que carece de prova/atualização).
+5) **Resumo executivo** para o cliente/sócio (5 linhas).
+
+[REGRAS]
+- Não citar decisão sem checar a data e o contexto.
+- Diferenciar entendimento local x tribunais superiores.</pre>
+        <button class="btn copy-btn" onclick="copyPrev(this)">Copiar Versão A</button>
+        <strong style="display:block;margin-top:1rem">Versão B (Concisa)</strong>
+        <pre>[Pesquisa Express — Lei→Juris→Tendência]
+Entrada: {{tema}} | {{jurisdição}} | {{keywords}}
+Saída:
+- artigos; 3–7 precedentes; tendência; riscos; resumo 5 linhas.</pre>
+        <button class="btn copy-btn" onclick="copyPrev(this)">Copiar Versão B</button>
+      </details>
+
+      <!-- 3 -->
+      <details>
+        <summary>3) Arcabouço de Petição Inicial/Contestação 2.0</summary>
+        <p><em>Quando usar:</em> antes de redigir; organizar tese e prova; pedir feedback do sócio.</p>
+        <strong>Versão A (Completa)</strong>
+        <pre>[CONTEXTO]
+Você vai estruturar uma petição (inicial ou contestação) sem ainda redigir o texto final.
+
+[PAPEL]
+- Montar SUMÁRIO, teoria do caso, pedidos e plano probatório.
+
+[INSUMOS/ENTRADA]
+Caso: {{fatos}} | Pretensão: {{pedidos}} | Provas: {{documentos/testemunhas/perícia}} | Riscos: {{...}}
+
+[SAÍDA/FORMATAÇÃO]
+1) **Sumário da peça** (títulos e ordem lógica).
+2) **Teoria do caso** (1 parágrafo).
+3) **Fundamentos** (artigos/súmulas aplicáveis).
+4) **Pedidos** (com observação de tutela/urgência).
+5) **Plano probatório** (o que provar e como).
+6) **Pontos de risco** (fragilidades, prescrição/preclusão).
+7) **Checklist de anexos**.
+
+[REGRAS]
+- Não gerar texto “final” da peça; apenas arcabouço.
+- Citar apenas o que estiver minimamente suportado por documentos.</pre>
+        <button class="btn copy-btn" onclick="copyPrev(this)">Copiar Versão A</button>
+        <strong style="display:block;margin-top:1rem">Versão B (Concisa)</strong>
+        <pre>[Peça — Sumário→Teoria→Fundamentos→Pedidos→Provas]
+Entrada: {{fatos}} | {{pedidos}} | {{provas}}
+Saída: sumário; teoria; fundamentos; pedidos; plano probatório; riscos; checklist.</pre>
+        <button class="btn copy-btn" onclick="copyPrev(this)">Copiar Versão B</button>
+      </details>
+
+      <!-- 4 -->
+      <details>
+        <summary>4) Estratégia Processual & Gestão de Prazos 2.0</summary>
+        <p><em>Quando usar:</em> assumir o caso; pós-citação; antes de audiência; monitorar prazos.</p>
+        <strong>Versão A (Completa)</strong>
+        <pre>[CONTEXTO]
+Você precisa montar o plano processual com prazos, tarefas e riscos.
+
+[PAPEL]
+- Criar linha do tempo, definir responsáveis e alertas.
+
+[INSUMOS/ENTRADA]
+Processo: {{nº/foro}} | Fase: {{...}} | Atos pendentes: {{...}} | Datas críticas: {{...}}
+
+[SAÍDA/FORMATAÇÃO]
+1) **Linha do tempo** (atos já ocorridos x próximos).
+2) **Prazos** legais e internos (com margens de segurança).
+3) **Plano de tarefas** (quem faz o quê, até quando).
+4) **Riscos** (preclusão, multa, revelia) e mitigação.
+5) **Mensagem ao cliente (draft)** com próximos passos.
+
+[REGRAS]
+- Confirmar feriados locais/atas de suspensão quando aplicável.
+- Registrar protocolo/ciência nos sistemas.</pre>
+        <button class="btn copy-btn" onclick="copyPrev(this)">Copiar Versão A</button>
+        <strong style="display:block;margin-top:1rem">Versão B (Concisa)</strong>
+        <pre>[Plano Processual — Timeline→Prazos→Tarefas]
+Entrada: {{processo}} | {{fase}} | {{datas}}
+Saída: timeline; prazos; tarefas; riscos; e‑mail ao cliente.</pre>
+        <button class="btn copy-btn" onclick="copyPrev(this)">Copiar Versão B</button>
+      </details>
+
+      <!-- 5 -->
+      <details>
+        <summary>5) Comunicação com Cliente & Follow‑up 2.0</summary>
+        <p><em>Quando usar:</em> pós-reunião/decisão; ao enviar documento; alinhar prazos/escopo.</p>
+        <strong>Versão A (Completa)</strong>
+        <pre>[CONTEXTO]
+Você precisa transformar jurídico técnico em linguagem de negócios e orientar ação.
+
+[PAPEL]
+- Comunicar com clareza e registrar decisões.
+
+[INSUMOS/ENTRADA]
+Tema: {{assunto}} | Perfil: {{cliente leigo/advogado/gestor}} | Objetivo: {{entender/decidir/agir}}
+
+[SAÍDA/FORMATAÇÃO]
+1) **Resumo em 3 atos** (problema → impacto → o que fazer).
+2) **3 ações práticas** (responsável e prazo sugeridos).
+3) **Perguntas de diagnóstico** (para evitar retrabalho).
+4) **Mensagem pronta** (e‑mail/WhatsApp) com call‑to‑action.
+
+[REGRAS]
+- Evitar jargões; se usar, explique em 1 linha.
+- Confirme por escrito decisões e prazos.</pre>
+        <button class="btn copy-btn" onclick="copyPrev(this)">Copiar Versão A</button>
+        <strong style="display:block;margin-top:1rem">Versão B (Concisa)</strong>
+        <pre>[Cliente — 3 Atos→3 Ações→Mensagem]
+Entrada: {{tema}} | {{perfil}} | {{objetivo}}
+Saída: 3 atos; 3 ações; perguntas; e‑mail/WhatsApp pronto.</pre>
+        <button class="btn copy-btn" onclick="copyPrev(this)">Copiar Versão B</button>
+      </details>
+
+      <!-- 6 -->
+      <details>
+        <summary>6) Propostas Comerciais, Honorários & Escopo 2.0</summary>
+        <p><em>Quando usar:</em> após triagem e fit; antes de iniciar; reduzir risco de escopo aberto.</p>
+        <strong>Versão A (Completa)</strong>
+        <pre>[CONTEXTO]
+Você vai estruturar uma proposta profissional com escopo claro e honorários alinhados à OAB.
+
+[PAPEL]
+- Definir entregáveis, cronograma, valores, critérios de reajuste e exclusões.
+
+[INSUMOS/ENTRADA]
+Serviço: {{tipo}} | Prazo desejado: {{...}} | Orçamento alvo: {{faixa}} | Riscos: {{...}}
+
+[SAÍDA/FORMATAÇÃO]
+1) **Escopo** (o que está e o que NÃO está incluído).
+2) **Modelo de honorários** (projeto/hora/êxito/pacote) e condições.
+3) **Cronograma** (marcos e datas).
+4) **Premissas e dependências** (docs do cliente).
+5) **Riscos & variações de preço** (como serão tratados).
+6) **Resumo (1 parágrafo)** e **CTA** (aceite/assinatura).
+
+[REGRAS]
+- Conformidade com regras da OAB.
+- Sem promessas de resultado; compromisso é de meio.</pre>
+        <button class="btn copy-btn" onclick="copyPrev(this)">Copiar Versão A</button>
+        <strong style="display:block;margin-top:1rem">Versão B (Concisa)</strong>
+        <pre>[Proposta — Escopo→Honorários→Cronograma]
+Entrada: {{serviço}} | {{prazo}} | {{budget}}
+Saída: escopo/inclusões-exclusões; modelo de honorários; cronograma; premissas; riscos; CTA.</pre>
+        <button class="btn copy-btn" onclick="copyPrev(this)">Copiar Versão B</button>
+      </details>
+
+      <!-- 7 -->
+      <details>
+        <summary>7) Auditoria de Contrato Básico & Riscos 2.0</summary>
+        <p><em>Quando usar:</em> NDA, prestação de serviços, compra e venda, SaaS básico; antes de assinar.</p>
+        <strong>Versão A (Completa)</strong>
+        <pre>[CONTEXTO]
+Você fará uma auditoria rápida de contrato para sinalizar riscos e sugerir ajustes.
+
+[PAPEL]
+- Mapear obrigações, responsabilidades, multas, garantias, foro/meios de resolução.
+
+[INSUMOS/ENTRADA]
+Contrato: {{colar texto}} | Partes: {{...}} | Objeto: {{...}} | Prazo: {{...}}
+
+[SAÍDA/FORMATAÇÃO]
+1) **Mapa de Cláusulas‑chave** (obrigações principais, SLA, confidencialidade, IP, rescisão).
+2) **Riscos & Lacunas** (o que falta/gera ambiguidade).
+3) **Ajustes sugeridos** (boilerplates curtos).
+4) **Checklist de anexos** (escopo, orçamentos, cronogramas).
+5) **Resumo executivo** (5 bullets).
+
+[REGRAS]
+- Não reescrever o contrato inteiro; foque no que muda o risco.
+- Indicar quando o tema exige especialista setorial.</pre>
+        <button class="btn copy-btn" onclick="copyPrev(this)">Copiar Versão A</button>
+        <strong style="display:block;margin-top:1rem">Versão B (Concisa)</strong>
+        <pre>[Contrato — Cláusulas→Riscos→Ajustes]
+Entrada: {{contrato}}
+Saída: mapa de cláusulas; riscos; ajustes sugeridos; checklist; resumo.</pre>
+        <button class="btn copy-btn" onclick="copyPrev(this)">Copiar Versão B</button>
+      </details>
+
+      <!-- 8 -->
+      <details>
+        <summary>8) Audiência & Sustentação — Roteiro 2.0</summary>
+        <p><em>Quando usar:</em> audiência de conciliação, instrução ou sustentação oral.</p>
+        <strong>Versão A (Completa)</strong>
+        <pre>[CONTEXTO]
+Você precisa de um roteiro prático para conduzir audiência/sustentação.
+
+[PAPEL]
+- Organizar argumentos, provas e perguntas com tempo controlado.
+
+[INSUMOS/ENTRADA]
+Processo: {{nº}} | Objeto: {{...}} | Tempo disponível: {{min}}
+
+[SAÍDA/FORMATAÇÃO]
+1) **One‑pager** (tese central, 3 argumentos, 3 provas‑chave).
+2) **Roteiro de fala** (60s/180s/300s).
+3) **Perguntas para partes/testemunhas** (objetivas, por tema).
+4) **Matriz de objeções** (como responder).
+5) **Checklist de logística** (sala, documentos, conexão, etiqueta).
+6) **Follow‑up** (atos após a audiência).
+
+[REGRAS]
+- Praticar em voz alta; cortar jargão inútil.
+- Cronometrar blocos.</pre>
+        <button class="btn copy-btn" onclick="copyPrev(this)">Copiar Versão A</button>
+        <strong style="display:block;margin-top:1rem">Versão B (Concisa)</strong>
+        <pre>[Audiência — One‑pager→Roteiro→Perguntas]
+Entrada: {{processo}} | {{tempo}}
+Saída: one‑pager; fala 60/180/300s; perguntas; objeções; checklist; follow‑up.</pre>
+        <button class="btn copy-btn" onclick="copyPrev(this)">Copiar Versão B</button>
+      </details>
+
+      <!-- 9 -->
+      <details>
+        <summary>9) Negociação, Acordo & Term Sheet 2.0</summary>
+        <p><em>Quando usar:</em> propor acordo; responder proposta; mediação; minuta curta antes do acordo formal.</p>
+        <strong>Versão A (Completa)</strong>
+        <pre>[CONTEXTO]
+Você conduzirá uma negociação buscando acordo eficiente.
+
+[PAPEL]
+- Mapear interesses, limites e montar proposta com concessões graduais.
+
+[INSUMOS/ENTRADA]
+Partes: {{A/B}} | Posições: {{...}} | Faixas de valor: {{...}} | Prazos: {{...}} | Riscos: {{...}}
+
+[SAÍDA/FORMATAÇÃO]
+1) **Mapa de interesses** (sua parte x contraparte).
+2) **BATNA/ZOPA** (melhor alternativa; zona de possível acordo).
+3) **Estratégia de concessões** (ordem e condicionantes).
+4) **Term Sheet (draft)**: escopo, valores, prazos, garantias, confidencialidade.
+5) **Plano de formalização** (quem redige, quando, homologação).
+6) **Resumo para o cliente** (risco x benefício do acordo).
+
+[REGRAS]
+- Registrar tudo por escrito; alinhar com o cliente antes de ofertar.
+- Evitar posições “de honra”; foque em interesses.</pre>
+        <button class="btn copy-btn" onclick="copyPrev(this)">Copiar Versão A</button>
+        <strong style="display:block;margin-top:1rem">Versão B (Concisa)</strong>
+        <pre>[Negociação — Interesses→Concessões→Term Sheet]
+Entrada: {{partes}} | {{faixas}} | {{prazos}}
+Saída: interesses; BATNA/ZOPA; concessões; term sheet; formalização; resumo.</pre>
+        <button class="btn copy-btn" onclick="copyPrev(this)">Copiar Versão B</button>
+      </details>
+
+      <!-- 10 -->
+      <details>
+        <summary>10) Marketing Jurídico Ético & Conteúdo de Autoridade 2.0</summary>
+        <p><em>Quando usar:</em> construir presença em LinkedIn/Instagram/Blog sem ferir OAB; publicar conteúdo útil.</p>
+        <strong>Versão A (Completa)</strong>
+        <pre>[CONTEXTO]
+Você vai produzir conteúdo educativo e ético para atrair oportunidades.
+
+[PAPEL]
+- Transformar temas jurídicos em posts, artigos e roteiros curtos.
+
+[INSUMOS/ENTRADA]
+Tema: {{assunto}} | Canal: {{LinkedIn/Blog/YouTube}} | Público: {{empresário/consumidor}} | Objetivo: {{autoridade/network}}
+
+[SAÍDA/FORMATAÇÃO]
+1) **3 ganchos** (urgência, oportunidade, risco).
+2) **Post (150–220 palavras)** com CTA permitido (consulta materiais/agenda informativa).
+3) **Roteiro de vídeo 60–90s** (hook, storyline, call).
+4) **Artigo curto (600–900 palavras)**: estrutura em 3–4 seções.
+5) **Disclaimers éticos** e limites.
+6) **Calendário de 4 semanas** (1 tema/semana).
+
+[REGRAS]
+- Comunicação **educativa**, sem promessa de resultado ou mercantilismo.
+- Respeitar regras da OAB e do canal.</pre>
+        <button class="btn copy-btn" onclick="copyPrev(this)">Copiar Versão A</button>
+        <strong style="display:block;margin-top:1rem">Versão B (Concisa)</strong>
+        <pre>[Conteúdo Ético — Ganchos→Post→Vídeo→Artigo]
+Entrada: {{tema}} | {{canal}} | {{público}} | {{objetivo}}
+Saída: 3 ganchos; post; roteiro vídeo; artigo curto; disclaimers; calendário 4 semanas.</pre>
+        <button class="btn copy-btn" onclick="copyPrev(this)">Copiar Versão B</button>
+      </details>
+
+      <p style="margin-top:1rem;color:var(--primary-color)">Playbooks sugeridos: Onboarding (1+6+5) · Performance (2+3+4) · Audiência & Acordo (8+9) · Autoridade (10 + 2 posts/mês).</p>
+    </section>
+
+    <section id="modalidades" class="services">
+      <h2>Modalidades de Mentoria & Consultoria</h2>
+      <p>Formatos para cada estágio de maturidade: do <strong>advogado autônomo</strong> ao <strong>escritório/departmento</strong> e ao <strong>nível gestor/sócios</strong>. Sem barreira de entrada: começamos onde você está e avançamos com segurança e governança.</p>
+      <div class="tiers">
+        <div class="tier-card">
+          <span class="badge">Mentoria Individual</span>
+          <h3>Para Advogado Autônomo</h3>
+          <p><em>Indicado para</em> quem busca produtividade e diferenciação técnica.</p>
+          <ul>
+            <li>Mapeamento de 2–3 fluxos prioritários.</li>
+            <li>Prompts sob medida e boas práticas de uso.</li>
+            <li>Kit prático de aplicação + governança básica.</li>
+            <li>Plano de próximos passos com metas objetivas.</li>
+          </ul>
+          <a class="btn tier-cta" href="https://wa.me/5582987673811?text=Ol%C3%A1%2C%20quero%20mentoria%20individual%20(Kit%20Jovem%20Advogado).%20Vim%20pelo%20site." target="_blank" rel="noopener">Agendar no WhatsApp</a>
+        </div>
+        <div class="tier-card">
+          <span class="badge">Treinamento de Equipes</span>
+          <h3>Para Corpos Jurídicos</h3>
+          <p><em>Indicado para</em> departamentos/bancas que precisam padronizar e escalar.</p>
+          <ul>
+            <li>Trilhas por papel (contencioso, consultivo, suporte).</li>
+            <li>Padrões de prompts e templates de peças/relatórios.</li>
+            <li>Rotina de QA, versionamento e segurança de dados.</li>
+            <li>Diretrizes de compliance e governança de IA.</li>
+          </ul>
+          <a class="btn tier-cta" href="https://wa.me/5582987673811?text=Ol%C3%A1%2C%20quero%20treinamento%20para%20minha%20equipe%20(Kit%20Jovem%20Advogado).%20Vim%20pelo%20site." target="_blank" rel="noopener">Agendar no WhatsApp</a>
+        </div>
+        <div class="tier-card">
+          <span class="badge">Programa Executivo</span>
+          <h3>Para Gestores/Supervisores/Sócios</h3>
+          <p><em>Indicado para</em> liderança que busca estratégia, métricas e ROI operacional.</p>
+          <ul>
+            <li>Roadmap de adoção e KPIs de eficiência/qualidade.</li>
+            <li>Matriz de risco e diretrizes de conformidade.</li>
+            <li>Playbooks de decisão e alçadas de aprovação.</li>
+            <li>Painéis executivos e rituais de acompanhamento.</li>
+          </ul>
+          <a class="btn tier-cta" href="https://wa.me/5582987673811?text=Ol%C3%A1%2C%20quero%20consultoria%20para%20gestores%2Fs%C3%B3cios%20(Kit%20Jovem%20Advogado).%20Vim%20pelo%20site." target="_blank" rel="noopener">Agendar no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="services">
+      <h2>Consultoria & Mentoria Legal Tech</h2>
+      <p>Atendimento sob medida para diferentes perfis: do <strong>advogado autônomo</strong> que busca produtividade e diferenciação, ao <strong>escritório/departmento</strong> que precisa padronizar e escalar, e ao <strong>nível gestor/sócios</strong> focado em estratégia e governança. Conteúdo e carga se adaptam ao seu contexto. Para iniciar, fale comigo no WhatsApp.</p>
+      <div class="services-list">
+        <div class="service-card">
+          <h3>Mentoria Estratégica</h3>
+          <p>Sessões individuais ou em grupo para mapear oportunidades, selecionar ferramentas, desenhar fluxos de prompts e implementar IA com governança.</p>
+        </div>
+        <div class="service-card">
+          <h3>Desenvolvimento de Ferramentas</h3>
+          <p>Criação de ferramentas de IA adaptadas aos seus fluxos de trabalho, garantindo rastreabilidade e eficiência.</p>
+        </div>
+        <div class="service-card">
+          <h3>Treinamentos e Workshops</h3>
+          <p>Capacitação de equipes em boas práticas de IA no Direito, governança de dados, segurança e compliance digital.</p>
+        </div>
+        <div class="service-card">
+          <h3>Avaliação e Otimização de Processos</h3>
+          <p>Auditoria de fluxos, identificação de gargalos e recomendações de melhoria contínua com foco em performance.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="agendar" class="cta">
+      <h2>Agende sua mentoria/consultoria técnica</h2>
+      <p>Diagnóstico para entender suas rotinas, objetivos e casos prioritários. Entrego um mapa de oportunidades com próximos passos e estimativa de ganhos de eficiência.</p>
+      <div class="cta-buttons">
+        <a class="btn" href="https://wa.me/5582987673811?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20mentoria%20(Kit%20Jovem%20Advogado).%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Agendar via WhatsApp">Agendar no WhatsApp</a>
+        <a class="btn" href="#contact">Prefiro falar por e‑mail</a>
+      </div>
+
+      <div class="form-box" aria-label="Formulário para agendamento por e-mail ou WhatsApp">
+        <div class="form-grid">
+          <div>
+            <label for="lf_nome">Nome*</label>
+            <input id="lf_nome" type="text" placeholder="Seu nome completo" required />
+          </div>
+          <div>
+            <label for="lf_email">E-mail</label>
+            <input id="lf_email" type="email" placeholder="voce@exemplo.com" />
+          </div>
+          <div>
+            <label for="lf_tel">Telefone</label>
+            <input id="lf_tel" type="tel" placeholder="(DD) 90000-0000" />
+          </div>
+          <div class="full">
+            <label for="lf_obj">Objetivo*</label>
+            <textarea id="lf_obj" placeholder="Descreva brevemente seu objetivo com o Kit do Jovem Advogado" required></textarea>
+          </div>
+        </div>
+        <div class="cta-buttons" style="margin-top: .75rem">
+          <button type="button" class="btn" onclick="sendEmail()">Enviar por E‑mail</button>
+          <button type="button" class="btn" onclick="sendWhatsApp()">Enviar pelo WhatsApp</button>
+        </div>
+        <div class="helper">*Campos obrigatórios. Você pode enviar por e‑mail (abre seu cliente de e‑mail) ou diretamente pelo WhatsApp com a mensagem já preenchida.</div>
+      </div>
+
+      <small style="display:block;margin-top:.9rem;color:var(--primary-color)">Atendo por videochamada. Maceió/AL e demais praças — horário comercial (America/Maceio).</small>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Entre em Contato</h2>
+      <p>Quer acelerar sua curva de aprendizado com IA e entregar no padrão do time? Fale comigo.</p>
+      <div class="contact-info">
+        <span>E‑mail: <a href="mailto:rogeriobezerra19249@gmail.com">rogeriobezerra19249@gmail.com</a></span>
+        <span>WhatsApp: <a href="https://wa.me/5582987673811" target="_blank" rel="noopener">(+55) 82 98767‑3811</a> | <a href="https://wa.me/5582981162313" target="_blank" rel="noopener">(+55) 82 98116‑2313</a></span>
+        <span>Instagram: <a href="https://instagram.com/rogeriosbf" target="_blank" rel="noopener">@rogeriosbf</a></span>
+        <span>Site: <a href="https://sbfrogerio.github.io/Rogerio-Bezerra/" target="_blank" rel="noopener">sbfrogerio.github.io/Rogerio-Bezerra</a></span>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2025 Rogério Bezerra. Todos os direitos reservados. | Design Legal Tech & IA</footer>
+
+  <a class="floating-whatsapp" href="https://wa.me/5582987673811?text=Ol%C3%A1%2C%20quero%20agendar%20mentoria%20(Kit%20Jovem%20Advogado).%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Abrir WhatsApp para agendar">WhatsApp</a>
+
+  <script>
+    function toggleNav(){ document.getElementById('nav-list').classList.toggle('active'); }
+    function expandAll(open){ document.querySelectorAll('#prompts details').forEach(d => d.open = !!open); }
+    function copyPrev(btn){
+      let n = btn.previousElementSibling;
+      while(n && n.tagName !== 'PRE'){ n = n.previousElementSibling; }
+      const pre = n;
+      if(!pre){ alert('Bloco não encontrado.'); return; }
+      const text = pre.innerText;
+      navigator.clipboard.writeText(text).then(()=>{ btn.innerText = 'Copiado!'; setTimeout(()=>btn.innerText='Copiar', 1500); });
+    }
+    function getFormData(){
+      const nome = (document.getElementById('lf_nome')||{}).value?.trim()||'';
+      const email = (document.getElementById('lf_email')||{}).value?.trim()||'';
+      const tel = (document.getElementById('lf_tel')||{}).value?.trim()||'';
+      const obj = (document.getElementById('lf_obj')||{}).value?.trim()||'';
+      return {nome,email,tel,obj};
+    }
+    function ensureBasics(){
+      const {nome,obj} = getFormData();
+      if(!nome || !obj){ alert('Por favor, preencha Nome e Objetivo.'); return false; }
+      return true;
+    }
+    function sendEmail(){
+      if(!ensureBasics()) return;
+      const {nome,email,tel,obj} = getFormData();
+      const subject = 'Agendamento — Mentoria/Consultoria (Kit Jovem Advogado)';
+      const body = `Nome: ${nome}\nE-mail: ${email}\nTelefone: ${tel}\nObjetivo: ${obj}\nFonte: Site`;
+      const link = `mailto:rogeriobezerra19249@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = link;
+    }
+    function sendWhatsApp(){
+      if(!ensureBasics()) return;
+      const {nome,email,tel,obj} = getFormData();
+      const msg = `Olá, sou ${nome}. Quero mentoria/consultoria (Kit Jovem Advogado).\nE-mail: ${email}\nTelefone: ${tel}\nObjetivo: ${obj}\n(Enviado pelo site)`;
+      const link = 'https://wa.me/5582987673811?text=' + encodeURIComponent(msg);
+      window.open(link, '_blank');
+    }
+  </script>
+</body>
+</html>
